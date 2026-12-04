@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravel GRVL AF | Smart Description</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#17212b;background:#fff}
+.site-header{background:#0878d1;color:#fff;padding:18px 5%}
+.header-content{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{color:#fff;font-size:25px;font-weight:900;text-decoration:none}
+.site-header nav{display:flex;gap:18px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:bold}
+.site-header button{background:#fff;color:#0878d1;border:0;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
+.bike-page{max-width:1250px;margin:auto;padding:30px 20px 70px}
+.breadcrumb{color:#777;font-size:14px;margin-bottom:25px}
+.bike-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.product-visual{position:relative;width:100%;aspect-ratio:936/720;background:#f3f3f3;border-radius:15px;overflow:hidden}
+#bikeMainImage{width:100%;height:100%;display:block;object-fit:contain;object-position:center}
+.bike-hotspots{position:absolute;inset:0;z-index:4}
+.bike-hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:40px;height:40px;border:3px solid white;border-radius:50%;background:#0878d1;color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 3px 12px #0005;transition:.2s}
+.bike-hotspot:hover,.bike-hotspot.active{background:#003d70;transform:translate(-50%,-50%) scale(1.15)}
+.bike-thumbnails{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bike-thumbnail{width:85px;height:72px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;background:#eee}
+.bike-thumbnail.active{border-color:#0878d1}
+.bike-thumbnail img{width:100%;height:100%;object-fit:cover}
+.bike-info h1{font-size:32px;margin:0 0 10px}
+.subtitle{color:#777;line-height:1.6}
+.price{font-size:30px;font-weight:900;margin:20px 0}
+.panel,.bike-section{margin-top:22px;padding:20px;background:#f3f5f6;border-radius:14px}
+.panel h2,.bike-section h2{margin-top:0;font-size:21px}
+.panel p,.bike-section p{line-height:1.65}
+.component-card{display:none;margin-top:18px;padding:12px;background:#fff;border:1px solid #ddd;border-radius:12px}
+.component-card.visible{display:block}
+.component-card img{display:block;width:100%;max-width:560px;height:auto;margin:auto;border-radius:8px}
+.component-card h3{margin:8px 0 12px;font-size:19px}
+.component-close{display:block;margin:0 0 12px auto;border:0;background:#e9eef2;color:#17212b;border-radius:7px;padding:8px 12px;cursor:pointer;font-weight:bold}
+.profile-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.profile-buttons button,.secondary-button{padding:10px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer}
+.profile-buttons button.active{background:#0878d1;color:#fff;border-color:#0878d1}
+.primary-button{display:block;width:100%;background:#0878d1;color:#fff;border:0;padding:14px;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:15px}
+select{padding:10px;border:1px solid #bbb;border-radius:8px;max-width:100%}
+.bike-section li{line-height:1.8}
+.helmet-card{display:none;grid-template-columns:1fr 1fr;gap:20px;background:#fff;padding:18px;border-radius:12px;margin-top:15px}
+.helmet-card.visible{display:grid}
+.helmet-card img{width:100%;max-height:300px;object-fit:contain}
+.tool-result{background:#fff;padding:15px;border-radius:10px;margin-top:15px;line-height:1.6}
+.bike-modal{display:none;position:fixed;inset:0;background:#0009;z-index:1000;align-items:center;justify-content:center;padding:20px}
+.bike-modal.open{display:flex}
+.modal-content{background:#fff;border-radius:15px;padding:25px;width:min(500px,100%);max-height:85vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:28px;cursor:pointer}
+@media(max-width:800px){
+ .bike-layout{grid-template-columns:1fr}
+ .helmet-card.visible{grid-template-columns:1fr}
+ .bike-page{padding:20px 14px 50px}
+ .bike-info h1{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-content">
+    <a class="logo" href="index.html">DECATHLON</a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="chaussettes.html">Chaussettes</a>
+      <a href="velo.html">Vélo</a>
+    </nav>
+    <button id="openCart" type="button">
+      Panier (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<main class="bike-page">
+
+  <div class="breadcrumb">
+    Accueil / Sport / Cyclisme / Gravel / GRVL AF
+  </div>
+
+  <div class="bike-layout">
+
+    <!-- PHOTO DU VELO ET POINTS INTERACTIFS -->
+    <section>
+
+      <div class="product-visual">
+
+        <img
+          id="bikeMainImage"
+          src="images/velo/velo-face.jpg"
+          alt="Vélo gravel GRVL AF"
+        >
+
+        <div class="bike-hotspots" id="bikeHotspots">
+
+          <!-- 1 : CADRE -->
+          <button class="bike-hotspot"
+            style="--x:49%;--y:47%"
+            data-hotspot="frame"
+            aria-label="Découvrir le cadre">1</button>
+
+          <!-- 2 : ROUE AVANT -->
+          <button class="bike-hotspot"
+            style="--x:67%;--y:76%"
+            data-hotspot="wheel"
+            aria-label="Découvrir les roues">2</button>
+
+          <!-- 3 : GUIDON -->
+          <button class="bike-hotspot"
+            style="--x:53%;--y:21%"
+            data-hotspot="bar"
+            aria-label="Découvrir le guidon">3</button>
+
+          <!-- 4 : TRANSMISSION -->
+          <button class="bike-hotspot"
+            style="--x:40%;--y:57%"
+            data-hotspot="drive"
+            aria-label="Découvrir la transmission">4</button>
+
+          <!-- 5 : SELLE -->
+          <button class="bike-hotspot"
+            style="--x:40%;--y:17%"
+            data-hotspot="saddle"
+            aria-label="Découvrir la selle">5</button>
+
+          <!-- 6 : FREIN AVANT -->
+          <button class="bike-hotspot"
+            style="--x:61%;--y:56%"
+            data-hotspot="brakes"
+            aria-label="Découvrir les freins">6</button>
+
+        </div>
+      </div>
+
+      <!-- MINIATURES -->
+      <div class="bike-thumbnails">
+
+        <button class="bike-thumbnail active"
+          data-image="images/velo/velo-face.jpg">
+          <img src="images/velo/velo-face.jpg" alt="Vue du vélo">
+        </button>
+
+        <button class="bike-thumbnail"
+          data-image="images/velo/velo-action.jpg">
+          <img src="images/velo/velo-action.jpg" alt="Vélo en action">
+        </button>
+
+        <button class="bike-thumbnail"
+          data-image="images/velo/velo-detail.jpg">
+          <img src="images/velo/velo-detail.jpg" alt="Détail du vélo">
+        </button>
+
+        <button class="bike-thumbnail"
+          data-image="images/velo/velo-cadre.jpg">
+          <img src="images/velo/velo-cadre.jpg" alt="Cadre du vélo">
+        </button>
+
+      </div>
+
+      <!-- FICHE COMPOSANT -->
+      <div class="panel">
+
+        <h2>Explore les composants du vélo</h2>
+
+        <p>
+          Clique sur un numéro directement sur le vélo pour découvrir
+          sa photo et ses caractéristiques.
+        </p>
+
+        <div class="component-card" id="componentCard">
+
+          <button class="component-close" id="closeComponent">
+            Fermer la fiche ×
+          </button>
+
+          <h3 id="componentTitle"></h3>
+
+          <img id="componentImage" src="" alt="Fiche du composant">
+
+          <p id="componentImageError" hidden style="color:#b00020">
+            Impossible de charger cette photo. Vérifie le nom du fichier.
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- INFORMATIONS DU VELO -->
+    <section class="bike-info">
+
+      <h1>Gravel GRVL AF Microshift Sword</h1>
+
+      <p class="subtitle">
+        Un vélo polyvalent pour découvrir les routes et les chemins.
+      </p>
+
+      <div class="price">999,99 €</div>
+
+      <p>
+        Ce vélo gravel permet de rouler sur différents terrains.
+        Il est conçu pour les cyclistes qui souhaitent alterner
+        entre route et chemins.
+      </p>
+
+      <div class="panel">
+
+        <h2>Une description adaptée à ton niveau</h2>
+
+        <p>
+          Choisis ton profil pour obtenir une présentation adaptée.
+        </p>
+
+        <div class="profile-buttons">
+          <button class="active" data-profile="beginner">Débutant</button>
+          <button data-profile="regular">Intermédiaire</button>
+          <button data-profile="expert">Expert</button>
+        </div>
+
+        <div id="adaptiveDescription">
+          <strong>Débutant :</strong>
+          ce vélo permet de découvrir le gravel et de rouler sur
+          différents types de chemins.
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <h2>Choisir sa taille</h2>
+
+        <label for="bikeSize">Taille du vélo :</label>
+
+        <select id="bikeSize">
+          <option value="">Choisir une taille</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+
+        <button id="openSizeGuide" class="secondary-button">
+          Guide des tailles
+        </button>
+
+        <div id="sizeResult"></div>
+
+      </div>
+
+      <button class="primary-button" id="addBikeToCart">
+        Ajouter le vélo au panier
+      </button>
+
+      <p style="font-size:12px;color:#777">
+        Prix indicatif à vérifier avant publication.
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- CASQUE -->
+  <section class="bike-section">
+
+    <h2>Équipement recommandé : le casque</h2>
+
+    <p>Découvre un casque adapté à la pratique du vélo.</p>
+
+    <button id="helmetOpen" class="primary-button">
+      Découvrir le casque VAN RYSEL ROADR 100
+    </button>
+
+    <div class="helmet-card" id="helmetCard">
+
+      <img
+        src="https://contents.mediadecathlon.com/p1567324/k%246ee3bd9ebf84e30d5ac280270d1597cc/cycling-helmet-roadr-100.jpg"
+        alt="Casque VAN RYSEL"
+      >
+
+      <div>
+        <h3>VAN RYSEL ROADR 100</h3>
+        <h2>24,99 €</h2>
+
+        <ul>
+          <li>Poids taille M : 240 g</li>
+          <li>Poids taille L : 300 g</li>
+          <li>14 aérations</li>
+          <li>Taille M : 55 à 59 cm</li>
+          <li>Taille L : 59 à 62 cm</li>
+        </ul>
+
+        <a href="https://www.decathlon.fr/"
+          target="_blank" rel="noopener">
+          Voir sur Decathlon
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DESCRIPTION AUDIO -->
+  <section class="bike-section">
+
+    <h2>Description simplifiée</h2>
+
+    <p id="simpleDescription">
+      Ce vélo permet de rouler sur la route et les chemins.
+      Il est polyvalent et convient aux personnes qui souhaitent
+      découvrir le gravel.
+    </p>
+
+    <button id="readDescription" class="primary-button">
+      Écouter la description
+    </button>
+
+  </section>
+
+  <!-- CONSEILLER -->
+  <section class="bike-section">
+
+    <h2>Conseiller intelligent</h2>
+
+    <p>
+      Réponds aux questions pour savoir si ce vélo correspond
+      à ton utilisation.
+    </p>
+
+    <label for="bikeUse">Où souhaites-tu rouler ?</label><br>
+
+    <select id="bikeUse">
+      <option value="">Choisir</option>
+      <option value="route">Principalement sur route</option>
+      <option value="chemins">Sur les chemins</option>
+      <option value="mixte">Route et chemins</option>
+    </select>
+
+    <br><br>
+
+    <label for="bikeLevel">Ton niveau :</label><br>
+
+    <select id="bikeLevel">
+      <option value="">Choisir</option>
+      <option value="beginner">Débutant</option>
+      <option value="regular">Intermédiaire</option>
+      <option value="expert">Confirmé</option>
+    </select>
+
+    <button id="bikeAdviceButton" class="primary-button">
+      Obtenir mon conseil
+    </button>
+
+    <div id="bikeAdviceResult" class="tool-result" hidden></div>
+
+  </section>
+
+  <!-- CARACTERISTIQUES -->
+  <section class="bike-section">
+
+    <h2>Caractéristiques principales</h2>
+
+    <ul>
+      <li>Cadre en aluminium 6061.</li>
+      <li>Fourche en carbone.</li>
+      <li>Transmission Microshift Sword 1×10.</li>
+      <li>Plateau de 40 dents.</li>
+      <li>Cassette de 11 à 48 dents.</li>
+      <li>Pneus Hutchinson Touareg 700 × 40 mm.</li>
+      <li>Freins mécaniques TRP Spyre.</li>
+      <li>Poids annoncé : environ 10,8 kg en taille M.</li>
+    </ul>
+
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="bike-section">
+
+    <h2>Checklist avant de partir</h2>
+
+    <p>Vérifie les éléments suivants avant ta sortie :</p>
+
+    <label><input type="checkbox"> Vérifier la pression des pneus</label><br>
+    <label><input type="checkbox"> Vérifier les freins</label><br>
+    <label><input type="checkbox"> Vérifier la chaîne</label><br>
+    <label><input type="checkbox"> Vérifier le serrage des roues</label><br>
+    <label><input type="checkbox"> Préparer son éclairage</label><br>
+    <label><input type="checkbox"> Vérifier son casque</label>
+
+  </section>
+
+</main>
+
+<!-- FENETRE GUIDE DES TAILLES -->
+<div class="bike-modal" id="sizeModal">
+
+  <div class="modal-content">
+
+    <button class="modal-close" data-close="sizeModal">×</button>
+
+    <h2>Guide des tailles</h2>
+
+    <p>
+      La taille idéale dépend de ta taille et de ta morphologie.
+      Consulte le guide officiel du fabricant avant de choisir.
+    </p>
+
+    <p>
+      Si tu hésites entre deux tailles, demande conseil
+      à un spécialiste.
+    </p>
+
+  </div>
+
+</div>
+
+<!-- PANIER -->
+<div class="bike-modal" id="cartOverlay">
+
+  <div class="modal-content">
+
+    <button id="closeCart" class="modal-close">×</button>
+
+    <h2>Mon panier</h2>
+
+    <div id="cartItems"></div>
+
+    <hr>
+
+    <p>
+      Sous-total :
+      <strong id="cartSubtotal">0,00 €</strong>
+    </p>
+
+    <p>
+      Total :
+      <strong id="cartTotal">0,00 €</strong>
+    </p>
+
+    <button id="checkoutButton" class="primary-button">
+      Valider ma commande
+    </button>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+// =====================================
+// PHOTOS DES SIX COMPOSANTS
+// CHEMINS EXACTS DE TON DOSSIER
+// =====================================
+
+const componentData = {
+
+  frame: {
+    title: "1. Le cadre",
+    image: "images/velo/composants/01-cadre.jpg"
+  },
+
+  wheel: {
+    title: "2. Les roues et les pneus",
+    image: "images/velo/composants/02-roues-pneus.jpg"
+  },
+
+  bar: {
+    title: "3. Le guidon",
+    image: "images/velo/composants/03-guidon.jpg"
+  },
+
+  drive: {
+    title: "4. La transmission et la chaîne",
+    image: "images/velo/composants/04-transmission-chaine.jpg"
+  },
+
+  saddle: {
+    title: "5. La selle",
+    image: "images/velo/composants/05-selle.jpg"
+  },
+
+  brakes: {
+    title: "6. Les freins",
+    image: "images/velo/composants/06-freins.jpg"
+  }
+
+};
+
+
+// =====================================
+// GALERIE DU VELO
+// =====================================
+
+const bikeMainImage = document.getElementById("bikeMainImage");
+const bikeHotspots = document.getElementById("bikeHotspots");
+const thumbnails = document.querySelectorAll(".bike-thumbnail");
+
+const bikeImages = [
+  "images/velo/velo-face.jpg",
+  "images/velo/velo-action.jpg",
+  "images/velo/velo-detail.jpg",
+  "images/velo/velo-cadre.jpg"
+];
+
+function showBikeImage(index) {
+
+  bikeMainImage.src = bikeImages[index];
+
+  thumbnails.forEach((item, i) => {
+    item.classList.toggle("active", i === index);
+  });
+
+  // Les points sont uniquement sur la photo principale
+  bikeHotspots.style.display = index === 0 ? "block" : "none";
+
+}
+
+thumbnails.forEach((item, index) => {
+
+  item.addEventListener("click", () => {
+    showBikeImage(index);
+  });
+
+});
+
+
+// =====================================
+// AFFICHER LES FICHES DES COMPOSANTS
+// =====================================
+
+const componentCard = document.getElementById("componentCard");
+const componentImage = document.getElementById("componentImage");
+const componentTitle = document.getElementById("componentTitle");
+const componentImageError = document.getElementById("componentImageError");
+
+document.querySelectorAll(".bike-hotspot").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const data = componentData[button.dataset.hotspot];
+
+    if (!data) return;
+
+    // Activer le point sélectionné
+    document.querySelectorAll(".bike-hotspot").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    // Afficher le titre
+    componentTitle.textContent = data.title;
+
+    // Réinitialiser l'image et le message d'erreur
+    componentImage.style.display = "block";
+    componentImageError.hidden = true;
+
+    // Si l'image ne se charge pas, afficher un message
+    componentImage.onerror = function() {
+      componentImage.style.display = "none";
+      componentImageError.hidden = false;
+    };
+
+    componentImage.onload = function() {
+      componentImage.style.display = "block";
+      componentImageError.hidden = true;
+    };
+
+    // Charger la bonne photo
+    componentImage.src = data.image;
+    componentImage.alt = data.title;
+
+    // Afficher la fiche
+    componentCard.classList.add("visible");
+
+    componentCard.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+  });
+
+});
+
+
+// =====================================
+// FERMER LA FICHE
+// =====================================
+
+document.getElementById("closeComponent").addEventListener("click", () => {
+
+  componentCard.classList.remove("visible");
+
+  document.querySelectorAll(".bike-hotspot").forEach(item => {
+    item.classList.remove("active");
+  });
+
+});
+
+
+// =====================================
+// DESCRIPTION ADAPTATIVE
+// =====================================
+
+const profileDescriptions = {
+
+  beginner:
+    "<strong>Débutant :</strong> ce vélo permet de découvrir le gravel et de rouler sur différents types de chemins.",
+
+  regular:
+    "<strong>Intermédiaire :</strong> la transmission 1×10 permet de gérer les changements de rythme et de s'adapter à différents parcours.",
+
+  expert:
+    "<strong>Expert :</strong> le cadre aluminium, la fourche carbone et la transmission 1×10 constituent une configuration polyvalente pour les sorties gravel."
+
+};
+
+document.querySelectorAll("[data-profile]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll("[data-profile]").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("adaptiveDescription").innerHTML =
+      profileDescriptions[button.dataset.profile];
+
+  });
+
+});
+
+
+// =====================================
+// OUVERTURE DE LA FICHE CASQUE
+// =====================================
+
+document.getElementById("helmetOpen").addEventListener("click", () => {
+
+  const card = document.getElementById("helmetCard");
+
+  card.classList.toggle("visible");
+
+  if (card.classList.contains("visible")) {
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+
+});
+
+
+// =====================================
+// LECTURE AUDIO
+// =====================================
+
+document.getElementById("readDescription").addEventListener("click", () => {
+
+  if (!("speechSynthesis" in window)) {
+    alert("Lecture audio non disponible.");
+    return;
+  }
+
+  if (speechSynthesis.speaking) {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("readDescription").textContent =
+      "Écouter la description";
+
+    return;
+  }
+
+  const text =
+    document.getElementById("simpleDescription").textContent;
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "fr-FR";
+  utterance.rate = 0.95;
+
+  utterance.onend = () => {
+    document.getElementById("readDescription").textContent =
+      "Écouter la description";
+  };
+
+  document.getElementById("readDescription").textContent =
+    "Arrêter la lecture";
+
+  speechSynthesis.speak(utterance);
+
+});
+
+
+// =====================================
+// GUIDE DES TAILLES
+// =====================================
+
+document.getElementById("openSizeGuide").addEventListener("click", () => {
+
+  document.getElementById("sizeModal").classList.add("open");
+
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.getElementById(button.dataset.close).classList.remove("open");
+
+  });
+
+});
+
+document.getElementById("bikeSize").addEventListener("change", event => {
+
+  const size = event.target.value;
+
+  document.getElementById("sizeResult").textContent = size
+    ? "Taille sélectionnée : " + size +
+      ". Vérifie la correspondance avec le guide officiel."
+    : "";
+
+});
+
+
+// =====================================
+// CONSEILLER INTELLIGENT
+// =====================================
+
+document.getElementById("bikeAdviceButton").addEventListener("click", () => {
+
+  const use = document.getElementById("bikeUse").value;
+  const level = document.getElementById("bikeLevel").value;
+
+  const result = document.getElementById("bikeAdviceResult");
+
+  if (!use || !level) {
+
+    result.hidden = false;
+    result.textContent =
+      "Sélectionne ton utilisation et ton niveau.";
+
+    return;
+  }
+
+  let advice = "";
+
+  if (use === "route") {
+
+    advice =
+      "Tu souhaites principalement rouler sur route. Compare ce gravel avec un vélo de route.";
+
+  } else if (use === "chemins") {
+
+    advice =
+      "Tu souhaites rouler sur les chemins. Le gravel est adapté à ce type de parcours.";
+
+  } else {
+
+    advice =
+      "Tu souhaites alterner route et chemins. La polyvalence du gravel correspond à cette utilisation.";
+
+  }
+
+  if (level === "beginner") {
+    advice +=
+      " Pour débuter, prends le temps de régler ta position et de découvrir les vitesses.";
+  }
+
+  if (level === "expert") {
+    advice +=
+      " Compare les composants et la géométrie avec tes besoins.";
+  }
+
+  result.hidden = false;
+  result.textContent = advice;
+
+});
+
+
+// =====================================
+// AJOUT AU PANIER
+// =====================================
+
+document.getElementById("addBikeToCart").addEventListener("click", () => {
+
+  const size = document.getElementById("bikeSize").value;
+
+  if (!size) {
+    alert("Choisis d'abord une taille de vélo.");
+    return;
+  }
+
+  if (typeof addToCart !== "function") {
+    alert("Vérifie que script.js est bien chargé.");
+    return;
+  }
+
+  addToCart({
+    id: "velo-grvl-af",
+    name: "Gravel GRVL AF Microshift Sword",
+    price: 999.99,
+    image: "images/velo/velo-face.jpg",
+    size: size,
+    quantity: 1
+  });
+
+});
+
+
+// =====================================
+// PANIER
+// =====================================
+
+const cartOverlay = document.getElementById("cartOverlay");
+
+document.getElementById("openCart").addEventListener("click", () => {
+  cartOverlay.classList.add("open");
+});
+
+document.getElementById("closeCart").addEventListener("click", () => {
+  cartOverlay.classList.remove("open");
+});
+
+cartOverlay.addEventListener("click", event => {
+
+  if (event.target === cartOverlay) {
+    cartOverlay.classList.remove("open");
+  }
+
+});
+
+</script>
+
+</body>
+</html>

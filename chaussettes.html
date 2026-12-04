@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les chaussettes de tennis RS 500 avec Smart Description.">
+  <meta name="theme-color" content="#0082c3">
+
+  <title>Chaussettes de tennis RS 500 | DECATHLON</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    .socks-page {
+      max-width: 1250px;
+      margin: 35px auto 70px;
+      padding: 0 25px;
+    }
+
+    .socks-breadcrumb {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .socks-breadcrumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .socks-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .socks-main-image {
+      width: 100%;
+      height: 490px;
+      object-fit: contain;
+      background: #f5f6f7;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .socks-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .socks-thumb {
+      padding: 5px;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      background: #f5f6f7;
+      cursor: pointer;
+    }
+
+    .socks-thumb.active {
+      border-color: #0082c3;
+    }
+
+    .socks-thumb img {
+      width: 100%;
+      height: 105px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .socks-info {
+      padding-top: 5px;
+    }
+
+    .socks-category {
+      color: #0082c3;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .socks-info h1 {
+      font-size: clamp(25px, 3vw, 35px);
+      line-height: 1.2;
+      margin: 15px 0;
+      color: #202a35;
+    }
+
+    .socks-intro {
+      color: #606b75;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .socks-price {
+      font-size: 32px;
+      font-weight: 850;
+      margin: 25px 0 5px;
+      color: #202a35;
+    }
+
+    .socks-price-note {
+      color: #777;
+      font-size: 12px;
+    }
+
+    .socks-adaptive {
+      background: #f1f7fa;
+      border-radius: 14px;
+      padding: 24px;
+      margin: 30px 0;
+    }
+
+    .socks-adaptive h2 {
+      font-size: 21px;
+      margin: 0 0 10px;
+    }
+
+    .socks-adaptive > p {
+      color: #64717c;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .socks-profile-buttons {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .socks-profile-button {
+      border: 1px solid #cbd4da;
+      border-radius: 25px;
+      background: white;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .socks-profile-button.active {
+      color: white;
+      background: #0082c3;
+      border-color: #0082c3;
+    }
+
+    .socks-profile-description {
+      line-height: 1.7;
+      color: #34414c;
+      min-height: 90px;
+    }
+
+    .socks-size-title {
+      font-size: 19px;
+      margin: 25px 0 10px;
+    }
+
+    .socks-size-select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd4da;
+      border-radius: 8px;
+      background: white;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .socks-size-note {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .socks-add-button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #0082c3;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .socks-add-button:hover {
+      background: #00699e;
+    }
+
+    .socks-benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 65px 0;
+    }
+
+    .socks-benefit {
+      padding: 25px 18px;
+      background: #f5f7f8;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .socks-benefit strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #202a35;
+    }
+
+    .socks-benefit p {
+      color: #66717a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .socks-description-section {
+      max-width: 850px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .socks-description-section h2 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .socks-description-section p {
+      color: #58636c;
+    }
+
+    .socks-footer {
+      background: #202a35;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .socks-footer a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .socks-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .socks-main-image {
+        height: 350px;
+      }
+
+      .socks-benefits {
+        grid-template-columns: 1fr;
+        margin: 40px 0;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .socks-page {
+        padding: 0 14px;
+      }
+
+      .socks-main-image {
+        height: 280px;
+      }
+
+      .socks-thumb img {
+        height: 75px;
+      }
+
+      .socks-adaptive {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-banner">
+    <p>Le sport est à vous. Trouvez l'équipement qui vous correspond.</p>
+  </div>
+
+  <!-- EN-TÊTE COMMUN -->
+
+  <header class="main-header">
+
+    <a href="index.html" class="brand-logo" aria-label="Accueil DECATHLON">
+      DECATHLON
+    </a>
+
+    <form class="search-bar" id="searchForm" role="search">
+      <label for="searchInput" class="visually-hidden">
+        Rechercher un produit
+      </label>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher un produit, un sport..."
+      >
+
+      <button type="submit" aria-label="Rechercher">⌕</button>
+    </form>
+
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a href="index.html#produits">Nos produits</a>
+
+      <button type="button" class="cart-button" id="openCart">
+        Panier <span id="cartCount">0</span>
+      </button>
+    </nav>
+
+  </header>
+
+  <main class="socks-page">
+
+    <div class="socks-breadcrumb">
+      <a href="index.html">Accueil</a> /
+      <a href="index.html#produits">Nos produits</a> /
+      Tennis / Chaussettes
+    </div>
+
+    <section class="socks-layout">
+
+      <!-- GALERIE PHOTOS -->
+
+      <div class="socks-gallery">
+
+        <div class="product-visual">
+
+        <img
+          id="socksMainImage"
+          class="socks-main-image"
+          src="images/chaussettes/chaussettes-face.jpg"
+          alt="Chaussettes de tennis RS 500"
+        >
+
+        <div class="hotspot-layer" aria-label="Détails interactifs des chaussettes">
+          <button type="button" class="hotspot" style="--x:68%;--y:31%" data-hotspot="toe" aria-label="Découvrir le renfort de la pointe">1</button>
+          <button type="button" class="hotspot" style="--x:38%;--y:59%" data-hotspot="heel" aria-label="Découvrir le renfort du talon">2</button>
+          <button type="button" class="hotspot" style="--x:52%;--y:18%" data-hotspot="cuff" aria-label="Découvrir la tige et le maintien">3</button>
+        </div>
+
+        </div>
+        <p id="socksHotspotInfo" class="hotspot-caption" aria-live="polite">Appuie sur un repère pour en savoir plus. Repères basés sur les renforts décrits par Decathlon.</p>
+
+        <div class="socks-thumbnails">
+
+          <button
+            class="socks-thumb active"
+            type="button"
+            data-image="images/chaussettes/chaussettes-face.jpg"
+            aria-label="Afficher la photo principale"
+          >
+            <img
+              src="images/chaussettes/chaussettes-face.jpg"
+              alt="Vue principale des chaussettes"
+            >
+          </button>
+
+          <button
+            class="socks-thumb"
+            type="button"
+            data-image="images/chaussettes/chaussettes-detail.jpg"
+            aria-label="Afficher le détail des chaussettes"
+          >
+            <img
+              src="images/chaussettes/chaussettes-detail.jpg"
+              alt="Détail des chaussettes"
+            >
+          </button>
+
+          <button
+            class="socks-thumb"
+            type="button"
+            data-image="images/chaussettes/chaussettes-portees.jpg"
+            aria-label="Afficher les chaussettes portées"
+          >
+            <img
+              src="images/chaussettes/chaussettes-portees.jpg"
+              alt="Chaussettes portées"
+            >
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- INFORMATIONS PRODUIT -->
+
+      <div class="socks-info">
+
+        <p class="socks-category">TENNIS · ACCESSOIRES</p>
+
+        <h1>Chaussettes de tennis RS 500 - Lot de 3</h1>
+
+        <p class="socks-intro">
+          Des chaussettes pensées pour accompagner tes entraînements
+          et tes matchs de tennis. Découvre leurs caractéristiques
+          et les conseils pour choisir ta taille.
+        </p>
+
+        <div class="socks-price">7,99 €</div>
+
+        <p class="socks-price-note">
+          Prix indicatif à vérifier sur la fiche officielle du produit.
+        </p>
+
+        <!-- DESCRIPTION ADAPTATIVE -->
+
+        <section class="socks-adaptive">
+
+          <h2>Une description adaptée à ta pratique</h2>
+
+
+          <p>
+            Choisis ton profil pour découvrir les informations
+            qui correspondent à ton expérience.
+          </p>
+
+          <div class="socks-profile-buttons">
+
+            <button
+              type="button"
+              class="socks-profile-button active"
+              data-socks-profile="debutant"
+            >
+              Débutant
+            </button>
+
+            <button
+              type="button"
+              class="socks-profile-button"
+              data-socks-profile="regulier"
+            >
+              Intermédiaire
+            </button>
+
+            <button
+              type="button"
+              class="socks-profile-button"
+              data-socks-profile="expert"
+            >
+              Expert
+            </button>
+
+          </div>
+
+          <div
+            id="socksProfileDescription"
+            class="socks-profile-description"
+            aria-live="polite"
+          >
+            Tu commences le tennis ? Pense à choisir des chaussettes
+            adaptées à ta pointure et confortables pour accompagner
+            tes premières séances.
+          </div>
+
+        </section>
+
+<!-- MODE DE DESCRIPTION SIMPLIFIEE -->
+
+<section class="simple-description" style="background:#f1f7fa; padding:22px; border-radius:14px; margin:20px 0;">
+
+  <h2>Comprendre facilement le produit</h2>
+
+  <p>Choisis comment tu souhaites lire les informations :</p>
+
+  <button type="button" id="simpleModeButton">
+    Activer la description simplifiée
+  </button>
+
+<button type="button" id="listenSocksButton">
+  🔊 Écouter la description
+</button>
+
+<button type="button" id="stopSocksButton">
+  ⏹ Arrêter la lecture
+</button>
+
+  <div id="simpleDescriptionText" aria-live="polite" style="margin-top:15px; line-height:1.7;">
+    Les chaussettes RS 500 sont vendues par lot de trois paires.
+    Elles sont destinées à la pratique du tennis. Pense à choisir
+    une taille adaptée à ta pointure.
+  </div>
+
+</section>
+
+<!-- La description simplifiée et la lecture audio sont synchronisées avec le profil en bas de page. -->
+
+
+        <!-- CHOIX DE LA TAILLE -->
+
+        <h2 class="socks-size-title">Choisir sa taille</h2>
+
+        <label for="socksSize">Sélectionne ta taille :</label>
+
+        <select id="socksSize" class="socks-size-select">
+          <option value="">Choisir une taille</option>
+          <option value="35-38">35-38</option>
+          <option value="39-42">39-42</option>
+          <option value="43-46">43-46</option>
+        </select>
+
+        <p class="socks-size-note">
+          Vérifie la correspondance avec ta pointure et les tailles
+          réellement disponibles sur la fiche officielle du produit.
+        </p>
+
+        <button
+          id="socksAddButton"
+          class="socks-add-button"
+          type="button"
+        >
+          Ajouter au panier
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="smart-tools" aria-label="Outils pour choisir les chaussettes">
+      <div class="tool-heading"><span>SMART DESCRIPTION</span><h2>Fais le bon choix pour ta pratique</h2><p>Quelques réponses pour transformer les informations produit en conseil concret.</p></div>
+      <div class="tool-grid">
+        <section class="tool-card advisor-card">
+          <h3>🎾 Ton conseiller tennis</h3>
+          <label for="sockFrequency">À quelle fréquence joues-tu ?</label>
+          <select id="sockFrequency"><option value="occasionnel">De temps en temps</option><option value="hebdo">Chaque semaine</option><option value="souvent">Plusieurs fois par semaine</option></select>
+          <label for="sockNeed">Qu'est-ce qui compte le plus ?</label>
+          <select id="sockNeed"><option value="confort">Le confort du pied</option><option value="maintien">Le maintien dans la chaussure</option><option value="resistance">La résistance à l'usage</option></select>
+          <label for="sockPlay">Quel type de pratique ?</label>
+          <select id="sockPlay"><option value="entrainement">Entraînement</option><option value="match">Matchs</option><option value="mixte">Les deux</option></select>
+          <button class="primary-action" id="sockAdviceButton" type="button">Voir mon conseil</button>
+          <div class="advisor-result" id="sockAdviceResult" aria-live="polite">Réponds aux questions pour recevoir une recommandation basée sur les caractéristiques vérifiées.</div>
+        </section>
+        <section class="tool-card size-guide">
+          <h3>📏 Guide de pointure</h3>
+          <p>La fiche Decathlon indique les plages disponibles et conseille de choisir sa taille habituelle.</p>
+          <label for="sockFootSize">Ta pointure (EU)</label>
+          <input id="sockFootSize" type="number" min="35" max="46" step="1" inputmode="numeric" placeholder="Ex. 40">
+          <button class="secondary-action" id="sockSizeGuideButton" type="button">Afficher la plage correspondante</button>
+          <p class="inline-result" id="sockSizeGuideResult" aria-live="polite">Ta pointure sera rapprochée d'une plage proposée : 35–38, 39–42 ou 43–46.</p>
+        </section>
+      </div>
+      <section class="tool-card product-dashboard">
+        <h3>En un coup d'œil</h3><div class="fact-grid">
+          <div><span>📦 Conditionnement</span><strong>3 paires</strong></div><div><span>🧦 Hauteur</span><strong>Mi-haute</strong></div><div><span>🛡️ Zones renforcées</span><strong>Pointe, talon et plante</strong></div><div><span>🧵 Composition</span><strong>66 % coton, 17 % polyamide, 15 % polyester, 2 % élasthanne</strong></div><div><span>🫧 Entretien</span><strong>Lavage jusqu'à 40 °C, programme délicat</strong></div><div><span>💶 Prix constaté</span><strong>7,99 € · à revérifier</strong></div>
+        </div>
+        <p class="source-note">Caractéristiques relevées sur la fiche officielle Decathlon. Le produit gris mi-haut RS 500 affiche les tailles 35/38, 39/42 et 43/46. Les coloris/modèles peuvent différer.</p>
+      </section>
+      <section class="tool-card checklist-card"><div><h3>✅ Avant d'acheter</h3><p id="sockChecklistProgress">0/4 vérifiés</p></div><progress id="sockChecklistBar" value="0" max="4" aria-label="Progression de la checklist"></progress>
+        <label><input type="checkbox" class="sock-check"> J'ai vérifié ma pointure.</label><label><input type="checkbox" class="sock-check"> J'ai compris l'usage tennis et les caractéristiques.</label><label><input type="checkbox" class="sock-check"> J'ai consulté les conseils d'entretien.</label><label><input type="checkbox" class="sock-check"> J'ai vérifié le prix, le coloris et les tailles sur la fiche actuelle.</label>
+      </section>
+    </section>
+
+    <!-- AVANTAGES -->
+
+    <section class="socks-benefits">
+
+      <div class="socks-benefit">
+        <strong>Pour le tennis</strong>
+        <p>
+          Un accessoire pensé pour accompagner ta pratique sportive.
+        </p>
+      </div>
+
+      <div class="socks-benefit">
+        <strong>Lot de 3</strong>
+        <p>
+          Trois paires pour organiser tes séances et tes entraînements.
+        </p>
+      </div>
+
+      <div class="socks-benefit">
+        <strong>Choix de taille</strong>
+        <p>
+          Sélectionne une taille adaptée à ta pointure.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- DESCRIPTION GENERALE -->
+
+    <section class="socks-description-section">
+
+      <h2>Bien choisir ses chaussettes de tennis</h2>
+
+      <p>
+        Les chaussettes font partie de l'équipement du joueur.
+        Pour choisir un modèle adapté, prends en compte ta pointure,
+        ton confort et la fréquence de tes entraînements.
+      </p>
+
+      <p>
+        Une taille adaptée permet de limiter les plis et de profiter
+        de tes séances dans de bonnes conditions.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- PANIER -->
+
+  <div id="cartOverlay" class="cart-overlay">
+
+    <div class="cart-panel">
+
+      <div class="cart-header">
+        <h2>Mon panier</h2>
+
+        <button
+          id="closeCart"
+          type="button"
+          aria-label="Fermer le panier"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-summary">
+
+        <p>
+          Sous-total :
+          <strong id="cartSubtotal">0,00 €</strong>
+        </p>
+
+        <p>
+          Total :
+          <strong id="cartTotal">0,00 €</strong>
+        </p>
+
+        <button id="checkoutButton" type="button">
+          Valider mon panier
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="socks-footer">
+    <p>DECATHLON — Smart Description</p>
+    <a href="confidentialite.html">Politique de confidentialité</a>
+  </footer>
+
+  <script>
+    // Galerie interactive
+
+    const socksMainImage = document.getElementById("socksMainImage");
+    const socksThumbs = document.querySelectorAll(".socks-thumb");
+
+    socksThumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        socksMainImage.src = thumb.dataset.image;
+
+        socksThumbs.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        thumb.classList.add("active");
+      });
+    });
+
+    // Descriptions adaptées au profil
+
+    const socksDescriptions = {
+      debutant:
+        "Tu commences le tennis ? Pense à choisir des chaussettes adaptées à ta pointure et confortables pour accompagner tes premières séances.",
+
+      regulier:
+        "Tu joues régulièrement ? Prévois plusieurs paires pour alterner entre tes entraînements et tes matchs. Le choix de la bonne taille reste essentiel pour ton confort.",
+
+      expert:
+        "Tu pratiques le tennis de manière intensive ? Accorde une attention particulière à la taille, au maintien et au confort de tes chaussettes pendant les séances répétées."
+    };
+
+    const socksProfileButtons =
+      document.querySelectorAll("[data-socks-profile]");
+
+    const socksProfileDescription =
+      document.getElementById("socksProfileDescription");
+
+    socksProfileButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const profile = button.dataset.socksProfile;
+
+        socksProfileDescription.textContent =
+          socksDescriptions[profile];
+
+        socksProfileButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      });
+    });
+
+    // Ajout au panier
+
+    const socksAddButton = document.getElementById("socksAddButton");
+    const socksSize = document.getElementById("socksSize");
+
+    socksAddButton.addEventListener("click", () => {
+      const selectedSize = socksSize.value;
+
+      if (!selectedSize) {
+        alert("Choisis d'abord une taille.");
+        socksSize.focus();
+        return;
+      }
+
+      if (typeof addToCart !== "function") {
+        alert("Le panier n'est pas disponible. Vérifie script.js.");
+        return;
+      }
+
+      addToCart({
+        id: "chaussettes-rs500-" + selectedSize,
+        name: "Chaussettes de tennis RS 500 - lot de 3 - taille " + selectedSize,
+        price: 7.99
+      });
+    });
+  </script>
+
+  <script>
+    (() => {
+      const hotspotCopy = {
+        toe: "Pointe renforcée : la fiche indique un renfort à la pointe. Vérifie que le bout de la chaussette ne plisse pas dans ta chaussure.",
+        heel: "Talon renforcé : la zone est renforcée selon Decathlon. Une bonne pointure aide à garder le talon bien en place.",
+        cuff: "Tige moyenne avec bande élastique en haut et serrage au milieu du pied selon la fiche. Le maintien dépend aussi de la bonne taille."
+      };
+      document.querySelectorAll("[data-hotspot]").forEach(button => button.addEventListener("click", () => {
+        document.getElementById("socksHotspotInfo").textContent = hotspotCopy[button.dataset.hotspot];
+      }));
+
+      const frequency = document.getElementById("sockFrequency");
+      document.getElementById("sockAdviceButton").addEventListener("click", () => {
+        const need = document.getElementById("sockNeed").value;
+        const play = document.getElementById("sockPlay").value;
+        const benefits = { confort: "La fiche décrit une bouclette sous le pied et du coton peigné, ainsi qu'une zone d'aération sur le dessus.", maintien: "La fiche mentionne un serrage au milieu du pied et un bandeau élastique sur le haut.", resistance: "La fiche mentionne des renforts à la pointe et au talon." };
+        const pace = { occasionnel: "Pour une pratique occasionnelle", hebdo: "Pour une pratique hebdomadaire", souvent: "Pour plusieurs séances par semaine" };
+        const playLabel = { entrainement: "tes entraînements", match: "tes matchs", mixte: "tes entraînements et matchs" }[play];
+        document.getElementById("sockAdviceResult").textContent = `${pace[frequency.value]}, le lot de 3 paires peut accompagner ${playLabel}. ${benefits[need]} Vérifie la pointure, le coloris, la disponibilité et le prix actuel sur la fiche officielle. La fiche produit n'indique pas de bénéfice médical.`;
+      });
+
+      document.getElementById("sockSizeGuideButton").addEventListener("click", () => {
+        const n = Number(document.getElementById("sockFootSize").value);
+        const out = document.getElementById("sockSizeGuideResult");
+        if (!Number.isInteger(n) || n < 35 || n > 46) { out.textContent = "Entre une pointure entière comprise entre 35 et 46."; return; }
+        const range = n <= 38 ? "35/38" : n <= 42 ? "39/42" : "43/46";
+        out.textContent = `La plage proposée par la fiche est ${range}. Decathlon conseille de choisir ta taille habituelle ; essaie le produit si tu es entre deux tailles.`;
+      });
+
+      const checks = [...document.querySelectorAll(".sock-check")];
+      const updateChecks = () => { const count = checks.filter(c => c.checked).length; document.getElementById("sockChecklistProgress").textContent = `${count}/4 vérifiés`; document.getElementById("sockChecklistBar").value = count; };
+      checks.forEach(c => c.addEventListener("change", updateChecks));
+
+      let simplified = false;
+      let profile = "debutant";
+      const simpleText = document.getElementById("simpleDescriptionText");
+      const normalText = {
+        debutant: "Les chaussettes RS 500 sont vendues par trois paires. Elles sont conçues pour le tennis. Choisis la plage qui comprend ta pointure.",
+        regulier: "Le lot comprend trois paires RS 500 mi-hautes. La fiche indique une bouclette sous le pied, une zone d'aération sur le dessus et des renforts à la pointe et au talon.",
+        expert: "RS 500 mi-hautes : 66 % coton, 17 % polyamide, 15 % polyester et 2 % élasthanne. La fiche mentionne une bouclette sous le pied, une zone d'aération dessus et des renforts pointe/talon."
+      };
+      const simpleCopy = {
+        debutant: "Dans le paquet, il y a trois paires de chaussettes de tennis. Choisis la taille qui correspond à ta pointure.",
+        regulier: "Ces trois paires ont une partie douce sous le pied, une zone aérée sur le dessus et des renforts à la pointe et au talon.",
+        expert: "C'est une chaussette mi-haute vendue par trois, avec bouclette sous le pied, maille aérée sur le dessus et renforts aux zones d'usure décrites par le fabricant."
+      };
+      const syncDescription = () => { if (simpleText) simpleText.textContent = simplified ? simpleCopy[profile] : normalText[profile]; };
+      document.querySelectorAll("[data-socks-profile]").forEach(b => b.addEventListener("click", () => { profile = b.dataset.socksProfile; syncDescription(); }));
+      document.getElementById("simpleModeButton").addEventListener("click", event => { simplified = !simplified; event.currentTarget.textContent = simplified ? "Revenir à la description détaillée" : "Activer la description simplifiée"; syncDescription(); });
+      document.getElementById("listenSocksButton").addEventListener("click", () => { if (!window.speechSynthesis) return; window.speechSynthesis.cancel(); const speech = new SpeechSynthesisUtterance(simpleText.textContent); speech.lang = "fr-FR"; window.speechSynthesis.speak(speech); });
+      document.getElementById("stopSocksButton").addEventListener("click", () => window.speechSynthesis?.cancel());
+    })();
+  </script>
+
+</body>
+</html>

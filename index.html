@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Description : des descriptions de produits adaptées à chaque sportif.">
+  <meta name="theme-color" content="#0082c3">
+
+  <title>Smart Description | DECATHLON</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    .home-hero {
+      max-width: 1250px;
+      margin: 35px auto;
+      padding: 55px 35px;
+      border-radius: 18px;
+      background: #eaf5fa;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(32px, 5vw, 55px);
+      line-height: 1.08;
+      color: #202a35;
+      margin: 12px 0 20px;
+    }
+
+    .home-hero p {
+      line-height: 1.7;
+      color: #53616b;
+      font-size: 17px;
+    }
+
+    .hero-label {
+      color: #0082c3;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 25px;
+      background: #0082c3;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 800;
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 230px;
+      object-fit: contain;
+      background: white;
+      border-radius: 13px;
+      padding: 10px;
+    }
+
+    .home-section {
+      max-width: 1250px;
+      margin: 65px auto;
+      padding: 0 25px;
+    }
+
+    .home-section-heading {
+      margin-bottom: 25px;
+    }
+
+    .home-section-heading h2 {
+      font-size: 30px;
+      color: #202a35;
+      margin-bottom: 8px;
+    }
+
+    .home-section-heading p {
+      color: #66717a;
+      line-height: 1.6;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .home-product-card {
+      background: white;
+      border: 1px solid #e6e9eb;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .home-product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .home-product-image {
+      width: 100%;
+      height: 310px;
+      object-fit: contain;
+      display: block;
+      background: #f5f6f7;
+      padding: 15px;
+    }
+
+    .home-product-content {
+      padding: 23px;
+    }
+
+    .home-product-category {
+      color: #0082c3;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .home-product-content h3 {
+      font-size: 22px;
+      margin: 10px 0;
+      color: #202a35;
+    }
+
+    .home-product-content p {
+      color: #66717a;
+      line-height: 1.6;
+      min-height: 52px;
+    }
+
+    .home-product-price {
+      font-size: 23px;
+      font-weight: 850;
+      margin: 18px 0;
+    }
+
+    .home-product-link {
+      display: inline-block;
+      padding: 13px 22px;
+      background: #0082c3;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .home-product-link:hover {
+      background: #00699e;
+    }
+
+    .smart-section {
+      background: #202a35;
+      color: white;
+      padding: 60px 25px;
+      text-align: center;
+    }
+
+    .smart-section-inner {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .smart-section h2 {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .smart-section p {
+      line-height: 1.8;
+      color: #e0e8ed;
+    }
+
+    .smart-steps {
+      max-width: 1100px;
+      margin: 55px auto;
+      padding: 0 25px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .smart-step {
+      padding: 25px;
+      border: 1px solid #e5e9ec;
+      border-radius: 13px;
+      background: white;
+    }
+
+    .smart-step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #eaf5fa;
+      color: #0082c3;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .smart-step h3 {
+      margin-bottom: 10px;
+    }
+
+    .smart-step p {
+      color: #66717a;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .home-footer {
+      background: #202a35;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .home-footer a {
+      color: white;
+    }
+
+    @media (max-width: 800px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+        margin: 20px 14px;
+        padding: 30px 22px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .smart-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .home-product-image {
+        height: 260px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .hero-visual img {
+        height: 150px;
+      }
+
+      .home-section {
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-banner">
+    <p>Le sport est à vous. Trouvez l'équipement qui vous correspond.</p>
+  </div>
+
+  <!-- EN-TÊTE -->
+
+  <header class="main-header">
+
+    <a href="index.html" class="brand-logo" aria-label="Accueil DECATHLON">
+      DECATHLON
+    </a>
+
+    <form class="search-bar" id="searchForm" role="search">
+      <label for="searchInput" class="visually-hidden">
+        Rechercher un produit
+      </label>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher un produit, un sport..."
+      >
+
+      <button type="submit" aria-label="Rechercher">⌕</button>
+    </form>
+
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a href="#produits">Nos produits</a>
+
+      <button type="button" class="cart-button" id="openCart">
+        Panier <span id="cartCount">0</span>
+      </button>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="home-hero">
+
+      <div>
+        <span class="hero-label">SMART DESCRIPTION · DECATHLON</span>
+
+        <h1>Le bon produit. La bonne information. Pour toi.</h1>
+
+        <p>
+          Chaque sportif est différent. Découvre une nouvelle manière
+          de choisir ton équipement grâce à des descriptions adaptées
+          à ton niveau et à tes besoins.
+        </p>
+
+        <a href="#produits" class="hero-button">
+          Découvrir les produits
+        </a>
+      </div>
+
+      <div class="hero-visual">
+
+        <img
+          src="images/chaussettes/chaussettes-face.jpg"
+          alt="Chaussettes de tennis"
+        >
+
+        <img
+          src="images/velo/velo-face.jpg"
+          alt="Vélo gravel"
+        >
+
+      </div>
+
+    </section>
+
+    <!-- PRODUITS -->
+
+    <section class="home-section" id="produits">
+
+      <div class="home-section-heading">
+        <h2>Découvre nos produits</h2>
+
+        <p>
+          Deux équipements, deux pratiques et une expérience
+          personnalisée pour chaque sportif.
+        </p>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- CHAUSSETTES -->
+
+        <article class="home-product-card">
+
+          <img
+            class="home-product-image"
+            src="images/chaussettes/chaussettes-face.jpg"
+            alt="Chaussettes de tennis RS 500"
+          >
+
+          <div class="home-product-content">
+
+            <span class="home-product-category">
+              TENNIS · ACCESSOIRES
+            </span>
+
+            <h3>Chaussettes de tennis RS 500</h3>
+
+            <p>
+              Lot de 3 paires. Trouve la taille adaptée à ta pratique
+              et découvre les conseils selon ton niveau.
+            </p>
+
+            <div class="home-product-price">7,99 €</div>
+
+            <a href="chaussettes.html" class="home-product-link">
+              Découvrir le produit
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- VELO -->
+
+        <article class="home-product-card">
+
+          <img
+            class="home-product-image"
+            src="images/velo/velo-face.jpg"
+            alt="Vélo gravel GRVL AF"
+          >
+
+          <div class="home-product-content">
+
+            <span class="home-product-category">
+              CYCLISME · GRAVEL
+            </span>
+
+            <h3>Vélo gravel GRVL AF</h3>
+
+            <p>
+              Découvre un vélo polyvalent et adapte les informations
+              affichées à ton expérience du cyclisme.
+            </p>
+
+            <div class="home-product-price">999,99 €</div>
+
+            <a href="velo.html" class="home-product-link">
+              Découvrir le produit
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PRESENTATION SMART DESCRIPTION -->
+
+    <section class="smart-section">
+
+      <div class="smart-section-inner">
+
+        <h2>Une description qui s'adapte à toi</h2>
+
+        <p>
+          Un débutant n'a pas les mêmes questions qu'un sportif expérimenté.
+          Smart Description transforme la présentation du produit selon
+          ton profil pour t'aider à comprendre les informations importantes
+          et à faire un choix plus éclairé.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- FONCTIONNEMENT -->
+
+    <section class="smart-steps">
+
+      <article class="smart-step">
+        <div class="smart-step-number">1</div>
+
+        <h3>Choisis ton produit</h3>
+
+        <p>
+          Découvre les caractéristiques et les informations
+          essentielles de chaque équipement.
+        </p>
+      </article>
+
+      <article class="smart-step">
+        <div class="smart-step-number">2</div>
+
+        <h3>Indique ton niveau</h3>
+
+        <p>
+          Sélectionne ton profil pour adapter la présentation
+          à ton expérience sportive.
+        </p>
+      </article>
+
+      <article class="smart-step">
+        <div class="smart-step-number">3</div>
+
+        <h3>Comprends mieux ton choix</h3>
+
+        <p>
+          Accède à une description plus claire et à des conseils
+          utiles pour ta pratique.
+        </p>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- PANIER -->
+
+  <div id="cartOverlay" class="cart-overlay">
+
+    <div class="cart-panel">
+
+      <div class="cart-header">
+        <h2>Mon panier</h2>
+
+        <button
+          id="closeCart"
+          type="button"
+          aria-label="Fermer le panier"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-summary">
+
+        <p>
+          Sous-total :
+          <strong id="cartSubtotal">0,00 €</strong>
+        </p>
+
+        <p>
+          Total :
+          <strong id="cartTotal">0,00 €</strong>
+        </p>
+
+        <button id="checkoutButton" type="button">
+          Valider mon panier
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="home-footer">
+    
+<!-- COMPARATEUR INTELLIGENT -->
+
+<section class="home-section" id="comparateur">
+
+  <div class="home-section-heading">
+    <h2>Comparateur intelligent</h2>
+    <p>
+      Compare les deux équipements et découvre les informations
+      les plus utiles selon ton expérience sportive.
+    </p>
+  </div>
+
+  <div class="compare-box">
+
+    <label for="compareProfile">
+      Quel est ton niveau sportif ?
+    </label>
+
+    <select id="compareProfile">
+      <option value="debutant">Débutant</option>
+      <option value="regulier">Régulier</option>
+      <option value="expert">Expérimenté</option>
+    </select>
+
+    <div class="compare-grid">
+
+      <article class="compare-card">
+        <img
+          src="images/chaussettes/chaussettes-face.jpg"
+          alt="Chaussettes de tennis RS 500"
+        >
+        <h3>Chaussettes RS 500</h3>
+        <p>Accessoire de tennis · Lot de 3</p>
+        <strong>7,99 €</strong>
+      </article>
+
+      <article class="compare-card">
+        <img
+          src="images/velo/velo-face.jpg"
+          alt="Vélo gravel GRVL AF"
+        >
+        <h3>Vélo gravel GRVL AF</h3>
+        <p>Équipement de cyclisme · Gravel</p>
+        <strong>999,99 €</strong>
+      </article>
+
+    </div>
+
+    <div class="compare-result" aria-live="polite">
+      <h3 id="compareTitle">Ton comparatif personnalisé</h3>
+      <p id="compareDescription">
+        Sélectionne ton niveau pour obtenir une comparaison adaptée.
+      </p>
+    </div>
+
+    <button type="button" id="compareButton">
+      Comparer les produits
+    </button>
+
+  </div>
+
+</section>
+
+<style>
+  .compare-box {
+    background: #f3f8fb;
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .compare-box label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  #compareProfile {
+    width: 100%;
+    max-width: 350px;
+    padding: 13px;
+    border: 1px solid #d5dfe5;
+    border-radius: 8px;
+    background: white;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .compare-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid #e4e9ed;
+  }
+
+  .compare-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #f5f6f7;
+    border-radius: 9px;
+  }
+
+  .compare-card h3 {
+    margin-bottom: 5px;
+  }
+
+  .compare-card p {
+    color: #687681;
+  }
+
+  .compare-card strong {
+    color: #0082c3;
+    font-size: 21px;
+  }
+
+  .compare-result {
+    margin-top: 25px;
+    background: white;
+    border-left: 5px solid #0082c3;
+    border-radius: 9px;
+    padding: 20px;
+  }
+
+  .compare-result p {
+    line-height: 1.7;
+    color: #53616b;
+  }
+
+  #compareButton {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #0082c3;
+    color: white;
+    font-weight: 800;
+  }
+
+  #compareButton:hover {
+    background: #00699e;
+  }
+
+  @media (max-width: 650px) {
+    .compare-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .compare-box {
+      padding: 17px;
+    }
+  }
+</style>
+
+<script>
+  const compareButton = document.getElementById("compareButton");
+  const compareProfile = document.getElementById("compareProfile");
+  const compareTitle = document.getElementById("compareTitle");
+  const compareDescription = document.getElementById("compareDescription");
+
+  compareButton.addEventListener("click", () => {
+
+    const profile = compareProfile.value;
+
+    const comparisons = {
+      debutant: {
+        title: "Tu débutes dans le sport ?",
+        description:
+          "Les chaussettes RS 500 sont un accessoire de tennis à petit prix, tandis que le vélo gravel représente un investissement beaucoup plus important. Commence par identifier le sport que tu souhaites pratiquer et ton besoin réel."
+      },
+
+      regulier: {
+        title: "Tu pratiques régulièrement ?",
+        description:
+          "Les chaussettes peuvent compléter ton équipement pour tes séances de tennis. Le vélo gravel s'adresse à une pratique du cyclisme sur routes et chemins. Les deux produits répondent donc à des usages sportifs très différents."
+      },
+
+      expert: {
+        title: "Tu as déjà de l'expérience ?",
+        description:
+          "Compare surtout l'usage, les caractéristiques techniques et la compatibilité avec ton équipement actuel. Pour le vélo, vérifie notamment la taille et les composants sur la fiche officielle. Pour les chaussettes, vérifie la pointure et les caractéristiques du modèle."
+      }
+    };
+
+    compareTitle.textContent = comparisons[profile].title;
+    compareDescription.textContent = comparisons[profile].description;
+
+  });
+</script>
+
+    <p>DECATHLON — Smart Description</p>
+    <a href="confidentialite.html">Politique de confidentialité</a>
+  </footer>
+
+</body>
+</html>

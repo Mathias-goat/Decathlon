@@ -1,0 +1,65 @@
+
+[
+  {
+    "id": "chaussettes",
+    "nom": "Chaussettes de tennis RS 500",
+    "categorie": "Tennis",
+    "sousCategorie": "Accessoires",
+    "description": "Des chaussettes conçues pour accompagner votre pratique du tennis.",
+    "page": "chaussettes.html",
+    "prix": null,
+    "image": "images/chaussettes/chaussettes-principale.jpg",
+    "galerie": [
+      "images/chaussettes/chaussettes-principale.jpg",
+      "images/chaussettes/chaussettes-detail.jpg",
+      "images/chaussettes/chaussettes-portees.jpg"
+    ],
+    "video": "videos/chaussettes/presentation.mp4",
+    "niveaux": [
+      "debutant",
+      "regulier",
+      "expert"
+    ],
+    "options": {
+      "lots": ["1 paire", "3 paires", "5 paires"],
+      "tailles": ["35-38", "39-42", "43-46"]
+    },
+    "caracteristiques": [
+      "Confort",
+      "Composition textile",
+      "Résistance"
+    ]
+  },
+  {
+    "id": "velo",
+    "nom": "Vélo gravel GRVL AF",
+    "categorie": "Cyclisme",
+    "sousCategorie": "Gravel",
+    "description": "Un vélo polyvalent pour explorer les routes et les chemins.",
+    "page": "velo.html",
+    "prix": null,
+    "image": "images/velo/velo-principal.jpg",
+    "galerie": [
+      "images/velo/velo-principal.jpg",
+      "images/velo/velo-profil.jpg",
+      "images/velo/velo-details.jpg"
+    ],
+    "video": "videos/velo/presentation.mp4",
+    "niveaux": [
+      "debutant",
+      "regulier",
+      "expert"
+    ],
+    "options": {
+      "tailles": ["XS", "S", "M", "L", "XL"]
+    },
+    "caracteristiques": [
+      "Cadre",
+      "Transmission",
+      "Freinage",
+      "Roues et pneus",
+      "Géométrie",
+      "Poids"
+    ]
+  }
+]
